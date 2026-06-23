@@ -1,0 +1,44 @@
+<view class="container" wx:if="{{item}}">
+  <!-- 详情卡片 -->
+  <view class="detail-card card">
+    <text class="detail-title">{{item.title}}</text>
+    <text class="detail-price" wx:if="{{item.price}}">¥{{item.price}}</text>
+
+    <view class="divider"></view>
+
+    <text class="detail-label">描述</text>
+    <text class="detail-desc">{{item.description || '暂无描述'}}</text>
+
+    <view class="divider"></view>
+
+    <view class="meta-row">
+      <text class="detail-label">状态</text>
+      <text class="status-tag {{item.is_published ? 'published' : ''}}">
+        {{item.is_published ? '已发布' : '草稿'}}
+      </text>
+    </view>
+
+    <view class="meta-row">
+      <text class="detail-label">创建时间</text>
+      <text class="meta-value">{{item.created_at}}</text>
+    </view>
+
+    <view class="meta-row">
+      <text class="detail-label">更新时间</text>
+      <text class="meta-value">{{item.updated_at}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="action-btn primary" bindtap="togglePublish">
+      {{item.is_published ? '下架' : '发布'}}
+    </button>
+    <button class="action-btn danger" bindtap="handleDelete">删除</button>
+  </view>
+</view>
+
+<!-- 加载 -->
+<view class="loading" wx:else>
+  <text>加载中...</text>
+</view>

@@ -1,0 +1,116 @@
+<!-- ============================================
+     胶片相机页面 — 实时取景 + 胶片滤镜拍照
+     ============================================ -->
+
+<view class="page">
+
+  <!-- ── 相机取景 ── -->
+  <camera
+    class="camera-preview"
+    device-position="{{device}}"
+    flash="{{flash}}"
+    binderror="onError"
+    style="width:100vw;height:100vh;position:fixed;top:0;left:0;"
+    wx:if="{{!resultImage}}"
+  />
+
+  <!-- ⚫ 遮罩层（取景框 + 氛围） -->
+  <view class="viewfinder-overlay" wx:if="{{!resultImage}}">
+
+    <!-- 取景辅助线 -->
+    <view class="grid-h h1"></view>
+    <view class="grid-h h2"></view>
+    <view class="grid-v v1"></view>
+    <view class="grid-v v2"></view>
+
+    <!-- 顶部栏 -->
+    <view class="top-bar">
+      <view class="top-btn" bindtap="goBack">✕</view>
+      <view class="film-label">{{currentStyle.label}}</view>
+      <view class="top-btn" bindtap="toggleFlash">{{flashIcon}}</view>
+    </view>
+
+    <!-- 底部栏 -->
+    <view class="bottom-bar">
+      <!-- 胶片风格选择器 -->
+      <scroll-view class="style-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view
+          wx:for="{{styles}}"
+          wx:key="name"
+          class="style-chip {{name === currentStyle.name ? 'active' : ''}}"
+          bindtap="selectStyle"
+          data-name="{{item.name}}"
+          data-label="{{item.label}}"
+        >
+          <text class="chip-name">{{item.label}}</text>
+        </view>
+      </scroll-view>
+
+      <!-- 快门 + 切换摄像头 -->
+      <view class="shutter-row">
+        <view class="side-btn" bindtap="switchCamera">🔄</view>
+        <view class="shutter-btn" bindtap="capture">
+          <view class="shutter-inner"></view>
+        </view>
+        <view class="side-btn" bindtap="goToAlbums">🖼️</view>
+      </view>
+    </view>
+
+    <!-- 闪光灯状态 -->
+    <view class="flash-status" wx:if="{{flash === 'torch'}}">💡常亮</view>
+  </view>
+
+  <!-- ── 拍照结果预览 ── -->
+  <view class="result-view" wx:if="{{resultImage}}">
+    <image class="result-image" src="{{resultImage}}" mode="aspectFit" />
+
+    <!-- 参数微调面板 -->
+    <view class="adjust-panel">
+      <scroll-view class="style-scroll result-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view
+          wx:for="{{styles}}"
+          wx:key="name"
+          class="style-chip result-chip {{name === currentStyle.name ? 'active' : ''}}"
+          bindtap="selectStyle"
+          data-name="{{item.name}}"
+          data-label="{{item.label}}"
+        >
+          <text class="chip-name">{{item.label}}</text>
+        </view>
+      </scroll-view>
+
+      <!-- 微调滑条 -->
+      <view class="slider-group" wx:if="{{showAdjust}}">
+        <view class="slider-row">
+          <text class="slider-label">曝光</text>
+          <slider min="-20" max="20" value="{{adjust.exposure}}" bindchange="onAdjust" data-key="exposure" show-value/>
+        </view>
+        <view class="slider-row">
+          <text class="slider-label">色温</text>
+          <slider min="-100" max="100" value="{{adjust.temperature}}" bindchange="onAdjust" data-key="temperature" show-value/>
+        </view>
+        <view class="slider-row">
+          <text class="slider-label">暗角</text>
+          <slider min="0" max="100" value="{{adjust.vignette}}" bindchange="onAdjust" data-key="vignette" show-value/>
+        </view>
+      </view>
+      <view class="toggle-adjust" bindtap="toggleAdjust">{{showAdjust ? '收起' : '微调'}}</view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="result-actions">
+      <view class="action-btn secondary" bindtap="retake">重拍</view>
+      <view class="action-btn primary" bindtap="reprocess">重新处理</view>
+      <view class="action-btn primary" bindtap="savePhoto">保存</view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="processing-overlay" wx:if="{{processing}}">
+      <view class="processing-box">
+        <view class="spinner"></view>
+        <text>胶片冲印中...</text>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,269 @@
+/* 胶片相机页面样式 */
+page {
+  background: #000;
+  overflow: hidden;
+}
+.page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── 相机取景 ── */
+.camera-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* ── 遮罩 ── */
+.viewfinder-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none;
+}
+.viewfinder-overlay > * {
+  pointer-events: auto;
+}
+
+/* 辅助线网格 */
+.grid-h, .grid-v {
+  position: absolute;
+  background: rgba(255,255,255,0.15);
+}
+.grid-h.h1 { top: 33.33%; left: 0; width: 100%; height: 1px; }
+.grid-h.h2 { top: 66.66%; left: 0; width: 100%; height: 1px; }
+.grid-v.v1 { left: 33.33%; top: 0; height: 100%; width: 1px; }
+.grid-v.v2 { left: 66.66%; top: 0; height: 100%; width: 1px; }
+
+/* 顶部栏 */
+.top-bar {
+  position: absolute;
+  top: 60rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32rpx;
+  z-index: 20;
+}
+.top-btn {
+  width: 72rpx;
+  height: 72rpx;
+  background: rgba(0,0,0,0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #fff;
+}
+.film-label {
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 500;
+  background: rgba(0,0,0,0.5);
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+}
+
+/* 底部栏 */
+.bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding-bottom: env(safe-area-inset-bottom, 40rpx);
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  z-index: 20;
+}
+
+/* 风格选择器 */
+.style-scroll {
+  display: flex;
+  flex-direction: row;
+  white-space: nowrap;
+  padding: 24rpx 20rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+.style-chip {
+  display: inline-flex;
+  padding: 12rpx 28rpx;
+  margin-right: 16rpx;
+  background: rgba(255,255,255,0.15);
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+}
+.style-chip.active {
+  background: #07c160;
+  color: #fff;
+}
+.chip-name { font-size: 24rpx; }
+
+/* 快门行 */
+.shutter-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 20rpx 40rpx 30rpx;
+}
+.side-btn {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+.shutter-btn {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 6rpx solid rgba(255,255,255,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shutter-inner {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #fff;
+}
+.shutter-btn:active .shutter-inner {
+  transform: scale(0.9);
+}
+
+.flash-status {
+  position: absolute;
+  top: 140rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffd700;
+  font-size: 24rpx;
+  background: rgba(0,0,0,0.5);
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+}
+
+/* ── 结果预览 ── */
+.result-view {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a1a;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+}
+.result-image {
+  flex: 1;
+  width: 100%;
+  background: #000;
+}
+
+/* 参数面板 */
+.adjust-panel {
+  background: #222;
+  padding: 20rpx 0 0;
+}
+.result-scroll {
+  padding: 0 20rpx 16rpx;
+}
+.result-chip {
+  background: rgba(255,255,255,0.1);
+}
+
+.slider-group {
+  padding: 0 32rpx 16rpx;
+}
+.slider-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.slider-label {
+  color: #999;
+  font-size: 24rpx;
+  width: 80rpx;
+  flex-shrink: 0;
+}
+.slider-row slider {
+  flex: 1;
+}
+.toggle-adjust {
+  text-align: center;
+  color: #666;
+  font-size: 24rpx;
+  padding: 8rpx 0 16rpx;
+}
+
+/* 操作按钮 */
+.result-actions {
+  display: flex;
+  gap: 16rpx;
+  padding: 20rpx 32rpx env(safe-area-inset-bottom, 40rpx);
+  background: #222;
+}
+.action-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  text-align: center;
+}
+.action-btn.primary {
+  background: #07c160;
+  color: #fff;
+}
+.action-btn.secondary {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+/* 处理中遮罩 */
+.processing-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.processing-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  font-size: 28rpx;
+}
+.spinner {
+  width: 64rpx;
+  height: 64rpx;
+  border: 4rpx solid rgba(255,255,255,0.2);
+  border-top-color: #07c160;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,37 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="profile-header card" wx:if="{{userInfo}}">
+    <view class="avatar">
+      <image src="{{userInfo.avatar_url || 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRnaQnF7E7znzYGz0icibqP7s/0'}}" mode="aspectFill" />
+    </view>
+    <text class="nickname">{{userInfo.nickname || '微信用户'}}</text>
+    <text class="openid">ID: {{userInfo.id?.slice(0, 8)}}...</text>
+  </view>
+
+  <view class="profile-header card" wx:else>
+    <text>未登录</text>
+    <button class="btn-primary" style="margin-top:20rpx" bindtap="goLogin">去登录</button>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-group card">
+    <view class="menu-item" bindtap="goGallery">
+      <text>🖼️ 我的胶片相册</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="editProfile">
+      <text>✏️ 编辑资料</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="clearCache">
+      <text>🗑️ 清除缓存</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出 -->
+  <button class="logout-btn" wx:if="{{userInfo}}" bindtap="handleLogout">退出登录</button>
+
+  <!-- 版本信息 -->
+  <text class="version">v0.1.0</text>
+</view>

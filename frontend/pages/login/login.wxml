@@ -1,0 +1,15 @@
+<view class="login-page">
+  <view class="login-box">
+    <view class="logo">🛠️</view>
+    <text class="title">微信小程序</text>
+    <text class="subtitle">登录后使用完整功能</text>
+
+    <button class="btn-login" type="primary" loading="{{loading}}" bindtap="handleLogin">
+      {{ loading ? '登录中...' : '微信用户一键登录' }}
+    </button>
+
+    <text class="agreement">
+      登录即表示同意《用户服务协议》
+    </text>
+  </view>
+</view>

@@ -1,0 +1,67 @@
+<view class="page" wx:if="{{photo}}">
+  <!-- 图片区域 -->
+  <view class="image-area">
+    <image class="main-image" src="{{showOriginal && photo.original_url ? photo.original_url : photo.url}}" mode="aspectFit" />
+    <view class="image-label" wx:if="{{showOriginal}}">原图</view>
+    <view class="image-label processed" wx:else>{{photo.style_label}}</view>
+  </view>
+
+  <!-- 信息卡片 -->
+  <view class="info-section">
+    <view class="info-row">
+      <text class="info-label">胶片风格</text>
+      <text class="info-value tag">{{photo.style_label}}</text>
+    </view>
+    <view class="info-row" wx:if="{{photo.width}}">
+      <text class="info-label">尺寸</text>
+      <text class="info-value">{{photo.width}} × {{photo.height}}</text>
+    </view>
+    <view class="info-row" wx:if="{{photo.file_size}}">
+      <text class="info-label">大小</text>
+      <text class="info-value">{{photo.file_size >= 1024 ? (photo.file_size/1024).toFixed(1) + 'KB' : photo.file_size + 'B'}}</text>
+    </view>
+    <view class="info-row" wx:if="{{photo.created_at}}">
+      <text class="info-label">拍摄时间</text>
+      <text class="info-value">{{photo.created_at.slice(0, 19).replace('T', ' ')}}</text>
+    </view>
+
+    <!-- 处理参数 -->
+    <view class="params-section" wx:if="{{photo.parameters}}">
+      <view class="section-title">处理参数</view>
+      <view class="param-grid">
+        <view class="param-item" wx:if="{{photo.parameters.exposure !== null}}">
+          <text class="param-label">曝光</text>
+          <text class="param-value">{{photo.parameters.exposure > 0 ? '+' : ''}}{{photo.parameters.exposure}}</text>
+        </view>
+        <view class="param-item" wx:if="{{photo.parameters.temperature !== null}}">
+          <text class="param-label">色温</text>
+          <text class="param-value">{{photo.parameters.temperature > 0 ? '暖' : '冷'}}{{Math.abs(photo.parameters.temperature)}}</text>
+        </view>
+        <view class="param-item" wx:if="{{photo.parameters.fade !== null}}">
+          <text class="param-label">褪色</text>
+          <text class="param-value">{{photo.parameters.fade}}</text>
+        </view>
+        <view class="param-item" wx:if="{{photo.parameters.grain_strength !== null}}">
+          <text class="param-label">颗粒</text>
+          <text class="param-value">{{photo.parameters.grain_strength}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="action-btn" bindtap="toggleFav">
+      {{photo.is_favorite ? '❤️ 已收藏' : '🤍 收藏'}}
+    </button>
+    <button class="action-btn" wx:if="{{photo.has_original}}" bindtap="toggleOriginal">
+      {{showOriginal ? '🎞️ 查看胶片' : '🖼️ 查看原图'}}
+    </button>
+    <button class="action-btn danger" bindtap="handleDelete">🗑️ 删除</button>
+  </view>
+</view>
+
+<!-- 加载 -->
+<view class="loading" wx:else>
+  <text>加载中...</text>
+</view>

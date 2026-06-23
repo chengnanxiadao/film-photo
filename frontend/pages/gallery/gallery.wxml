@@ -1,0 +1,45 @@
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-chip {{filterStyle === 'all' ? 'active' : ''}}" bindtap="setFilter" data-style="all">全部</view>
+    <scroll-view class="filter-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{styles}}"
+        wx:key="name"
+        class="filter-chip {{filterStyle === item.name ? 'active' : ''}}"
+        bindtap="setFilter"
+        data-style="{{item.name}}"
+      >
+        {{item.label}}
+      </view>
+    </scroll-view>
+    <view class="filter-chip {{onlyFav ? 'active' : ''}}" bindtap="toggleFav">❤️</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{photos.length === 0 && !loading}}">
+    <text class="empty-icon">📸</text>
+    <text>还没有照片</text>
+    <text class="empty-hint">去胶片相机拍一张吧</text>
+    <button class="btn-primary" style="width:auto;margin-top:24rpx;padding:16rpx 48rpx" bindtap="goCamera">去拍照</button>
+  </view>
+
+  <!-- 照片网格 -->
+  <view class="photo-grid" wx:if="{{photos.length > 0}}">
+    <view
+      wx:for="{{photos}}"
+      wx:key="id"
+      class="photo-cell"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <image class="photo-img" src="{{item.thumbnail_url}}" mode="aspectFill" lazy-load />
+      <view class="photo-style-label">{{item.style_label}}</view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

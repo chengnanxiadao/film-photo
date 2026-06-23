@@ -1,0 +1,49 @@
+<view class="container">
+  <!-- 用户卡片 -->
+  <view class="user-card card" wx:if="{{userInfo}}">
+    <view class="user-avatar">
+      <image src="{{userInfo.avatar_url || '/images/default_avatar.png'}}" mode="aspectFill" />
+    </view>
+    <view class="user-info">
+      <text class="user-name">{{userInfo.nickname || '微信用户'}}</text>
+      <text class="user-desc">欢迎回来</text>
+    </view>
+  </view>
+
+  <view class="user-card card" wx:else>
+    <view class="user-info" style="text-align:center;width:100%">
+      <text class="user-desc">点击下方按钮登录</text>
+      <button class="btn-primary" style="margin-top:20rpx" bindtap="goLogin">去登录</button>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goCamera">
+      <text class="action-icon">📷</text>
+      <text class="action-text">胶片相机</text>
+    </view>
+    <view class="action-item" bindtap="goGallery">
+      <text class="action-icon">🖼️</text>
+      <text class="action-text">胶片相册</text>
+    </view>
+    <view class="action-item" bindtap="goItems">
+      <text class="action-icon">📋</text>
+      <text class="action-text">条目列表</text>
+    </view>
+    <view class="action-item" bindtap="goProfile">
+      <text class="action-icon">👤</text>
+      <text class="action-text">个人中心</text>
+    </view>
+  </view>
+
+  <!-- 动态 -->
+  <view class="section-title">最近动态</view>
+  <view class="empty-state" wx:if="{{items.length === 0}}">
+    <text>暂无数据</text>
+  </view>
+  <view wx:for="{{items}}" wx:key="id" class="list-item">
+    <text class="item-title">{{item.title}}</text>
+    <text class="item-price">¥{{item.price}}</text>
+  </view>
+</view>
