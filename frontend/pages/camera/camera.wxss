@@ -30,7 +30,11 @@ page {
   z-index: 10;
   pointer-events: none;
 }
-.viewfinder-overlay > * {
+.viewfinder-overlay .grid-h,
+.viewfinder-overlay .grid-v,
+.viewfinder-overlay .top-bar,
+.viewfinder-overlay .bottom-bar,
+.viewfinder-overlay .flash-status {
   pointer-events: auto;
 }
 
